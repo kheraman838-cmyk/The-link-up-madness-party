@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE LINK-UP MADNESS PARTY - Tickets</title>
+    <style>
+        /* --- RANGI NA MIPANGILIO --- */
+        :root {
+            --bg-color: #0d0d0d; /* Nyeusi sana */
+            --text-color: #ffffff; /* Nyeupe */
+            --primary-yellow: #FFD700; /* Njano */
+            --card-bg: #1a1a1a;
+            --border-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            width: 100%;
+            max-width: 450px;
+            padding: 25px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        /* --- TITLE YA 3D --- */
+        .title-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--primary-yellow);
+            font-size: 22px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            /* 3D Text Effect */
+            text-shadow: 
+                1px 1px 0px #b39700,
+                2px 2px 0px #b39700,
+                3px 3px 0px #b39700,
+                4px 4px 5px rgba(0,0,0,0.9);
+        }
+
+        .subtitle {
+            color: #cccccc;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* --- MAELEZO --- */
+        .description {
+            font-size: 12px;
+            line-height: 1.5;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #aaaaaa;
+            padding: 0 10px;
+        }
+
+        /* --- FOMU --- */
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 13px;
+            color: var(--primary-yellow);
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            background-color: #2a2a2a;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-color);
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary-yellow);
+        }
+
+        /* --- JUMLA YA BEI --- */
+        .total-price-box {
+            background-color: #2a2a2a;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            text-align: center;
+            border: 1px dashed var(--primary-yellow);
+        }
+        .total-price-box span {
+            color: var(--primary-yellow);
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* --- MALIPO --- */
+        .payment-section {
+            background-color: #222;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary-yellow);
+        }
+
+        .payment-section h3 {
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .phone-numbers span {
+            display: block;
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--primary-yellow);
+            margin-bottom: 3px;
+        }
+
+        /* --- BUTTON --- */
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-yellow);
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #ffcc00;
+        }
+
+        /* --- TICKET (INATOKEA BAADA YA KUTUMA) --- */
+        #ticket-display {
+            display: none;
+            margin-top: 20px;
+            background-color: #000;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .ticket-header {
+            color: var(--primary-yellow);
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed var(--primary-yellow);
+            padding-bottom: 5px;
+        }
+
+        .ticket-body p {
+            font-size: 13px;
+            margin-bottom: 5px;
+            color: #ddd;
+        }
+
+        .ticket-body span {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .ticket-footer {
+            margin-top: 15px;
+            font-size: 11px;
+            text-align: center;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- TITLE -->
+        <div class="title-container">
+            <h1>THE LINK-UP MADNESS PARTY</h1>
+            <p class="subtitle">Mbeya Intercolleges Vibe</p>
+        </div>
+
+        <!-- MAELEZO -->
+        <div class="description">
+            <p>Ni party ya muunganiko wa vyuo vyote vya Mbeya. Fanyika <strong>Kiwila Motel Mbeya, Soweto</strong>. Lipia tiketi yako mapema kuepuka usumbufu!</p>
+        </div>
+
+        <!-- FOMU YA KUNUNUA -->
+        <form id="ticketForm">
+            <div class="form-group">
+                <label for="fullName">Jina Kamili</label>
+                <input type="text" id="fullName" placeholder="Mfano: Amani John" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Namba ya Simu</label>
+                <input type="tel" id="phone" placeholder="Mfano: 0712345678" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="ticketType">Aina ya Ticket</label>
+                <select id="ticketType" onchange="calculateTotal()">
+                    <option value="100">Kawaida (Regular) - 100 TZS</option>
+                    <option value="15000">VIP - 15,000 TZS</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Idadi ya Tiketi</label>
+                <input type="number" id="quantity" value="1" min="1" required oninput="calculateTotal()">
+            </div>
+            
+            <!-- Jumla ya Bei inaonekana hapa -->
+            <div class="total-price-box">
+                Jumla ya Bei: <span id="displayTotal">100</span> TZS
+            </div>
+
+            <div class="form-group">
+                <label for="transactionId" style="color: #ff4d4d;">Namba ya Muamala (Transaction ID)</label>
+                <input type="text" id="transactionId" placeholder="Mfano: HL1234567890" required>
+            </div>
+
+            <!-- MALIPO (HALOTEL PEKEE) -->
+            <div class="payment-section">
+                <h3>Lipa kwanza kwa Halotel Pesa:</h3>
+                <div class="phone-numbers">
+                    <span>0636350002</span>
+                    <span>0625480293</span>
+                </div>
+                <p style="font-size: 11px; margin-top: 8px; color: #aaa;">Jina: THE LINK-UP MADNESS</p>
+            </div>
+
+            <button type="submit" class="btn-submit">LIPA NA NUNUA TICKET</button>
+        </form>
+
+        <!-- TICKET INAYOTOKEA -->
+        <div id="ticket-display">
+            <div class="ticket-header">PREMIER LINE / LINK-UP MADNESS</div>
+            <div class="ticket-body">
+                <p>Dear <span id="t-name"></span></p>
+                <p>Ticket Confirmed</p>
+                <p>EVENT: LINK-UP MADNESS</p>
+                <p>PNR: <span id="t-pnr"></span></p>
+                <p>Trav date: <span id="t-date"></span></p>
+                <p>Time: 20:00 - Mkesha</p>
+                <p>Pick up: Kiwila Motel, Soweto</p>
+                <p>Type: <span id="t-type"></span></p>
+                <p>Seat/Qty: <span id="t-qty"></span></p>
+                <p>Phone: <span id="t-phone"></span></p>
+                <p>Trans ID: <span id="t-trans"></span></p>
+                <p>Total Fare: TZS <span id="t-fare"></span></p>
+            </div>
+            <div class="ticket-footer">
+                BOOK ONLINE NOW<br>
+                www.linkupmadness.co.tz
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Kazi ya kuhesabu jumla ya bei papo hapo
+        function calculateTotal() {
+            const ticketType = document.getElementById('ticketType').value;
+            const qty = document.getElementById('quantity').value;
+            
+            if(qty < 1) return; // Zuia namba hasi
+
+            const total = ticketType * qty;
+            // Weka koma kwenye namba (mfano: 15,000)
+            document.getElementById('displayTotal').innerText = total.toLocaleString();
+        }
+
+        // Kazi ya kutengeneza ticket mteja anapobonyeza kitufe
+        document.getElementById('ticketForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Kuchukua data
+            const name = document.getElementById('fullName').value;
+            const phone = document.getElementById('phone').value;
+            const qty = document.getElementById('quantity').value;
+            const transId = document.getElementById('transactionId').value;
+            
+            // Kupata aina ya ticket na bei yake
+            const ticketSelect = document.getElementById('ticketType');
+            const ticketPrice = ticketSelect.value;
+            const ticketText = ticketSelect.options[ticketSelect.selectedIndex].text; 
+
+            const totalFare = ticketPrice * qty;
+
+            // PNR ya kubuni
+            const pnr = "M/" + Math.floor(Math.random() * 1000000000000);
+
+            // Tarehe
+            const today = new Date();
+            const dateStr = today.getDate() + "-" + (today.getMonth()+1) + "-" + today.getFullYear();
+
+            // Kuweka kwenye Ticket
+            document.getElementById('t-name').innerText = name;
+            document.getElementById('t-phone').innerText = phone;
+            document.getElementById('t-qty').innerText = qty;
+            document.getElementById('t-type').innerText = ticketText;
+            document.getElementById('t-trans').innerText = transId;
+            document.getElementById('t-fare').innerText = totalFare.toLocaleString();
+            document.getElementById('t-pnr').innerText = pnr;
+            document.getElementById('t-date').innerText = dateStr;
+
+            // Ficha Form, Onyesha Ticket
+            document.getElementById('ticketForm').style.display = 'none';
+            document.getElementById('ticket-display').style.display = 'block';
+
+            alert("Asante " + name + "! Tumepokea taarifa zako. Hii hapa ni tiketi yako. Tutakutumia SMS ya uthibitisho baada ya kuthibitisha malipo yako.");
+        });
+    </script>
+</body>
+</html>
